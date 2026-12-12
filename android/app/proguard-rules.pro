@@ -8,3 +8,12 @@
 -dontwarn com.vivo.push.PushConfig
 -dontwarn com.vivo.push.util.VivoPushException
 -dontwarn com.xiaomi.mipush.sdk.MiPushClient
+
+-keep class io.flutter.app.** { *; }
+-keep class io.flutter.plugin.** { *; }
+-keep class io.flutter.embedding.** { *; }
+-keep class com.google.firebase.** { *; }
+-keep class io.agora.** { *; }
+-keep class com.razorpay.** { *; }
+
+-dontwarn com.google.android.play.core.**

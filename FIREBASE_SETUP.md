@@ -58,6 +58,28 @@ flutter run \
 
 Without these, the app still works: **in-app notifications**, badges, and **90s polling** on resume. Killed-state delivery requires FCM configured on both server and app.
 
+## Login OTP (Firebase Phone Auth)
+
+Real SMS OTP without DLT/backend SMS — same app login screens, same backend JWT after verify.
+
+1. Firebase Console → **Authentication** → **Sign-in method** → enable **Phone**.
+2. Android: add **SHA-1** (debug + release) under Project settings → Your apps → `com.ashlarlawyerhub.ashlar_lawyer_hub`  
+   `cd flutter/android && ./gradlew signingReport`
+3. Flutter build env (`env.production.json` or dart-define):
+
+```json
+"USE_FIREBASE_PHONE_AUTH": "true"
+```
+
+4. Backend (unchanged routes): `POST /api/auth/verify-otp` accepts optional `idToken` (Firebase ID token) instead of `otp`.  
+   Requires `FIREBASE_SERVICE_ACCOUNT_JSON` (same as FCM).
+
+**Flow:** app sends SMS via Firebase → user enters code → app gets Firebase `idToken` → backend verifies token + issues your existing JWT / `nextRoute`.
+
+If `USE_FIREBASE_PHONE_AUTH` is false or Firebase is not configured, login uses legacy `send-otp` / staging `OTP_MODE` (e.g. `123456`).
+
+**Note:** Challan OTP is separate (backend `/api/user/challan/*`) and is not Firebase Phone Auth.
+
 ## Verify
 
 1. Login as user on device → check backend `device_push_tokens` row after `POST /device-token`.

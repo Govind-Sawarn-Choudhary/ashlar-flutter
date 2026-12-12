@@ -1,6 +1,7 @@
 import 'package:ashlar_lawyer_hub/core/constants/app_assets.dart';
 import 'package:ashlar_lawyer_hub/core/layout/figma_scale.dart';
 import 'package:ashlar_lawyer_hub/core/theme/app_typography.dart';
+import 'package:ashlar_lawyer_hub/core/widgets/feature_coming_soon_screen.dart';
 import 'package:ashlar_lawyer_hub/features/user/presentation/home/widgets/user_bottom_nav_hit_zones.dart';
 import 'package:ashlar_lawyer_hub/features/user/presentation/home/widgets/user_dashboard_preference_toggle.dart';
 import 'package:ashlar_lawyer_hub/features/user/presentation/widgets/user_shell_scope.dart';
@@ -78,23 +79,27 @@ class _UserDashboardFigmaBodyState extends State<UserDashboardFigmaBody> {
               clipBehavior: Clip.none,
               children: [
                 Positioned(
-                  left: s.s(11),
-                  top: s.s(59),
+                  left: s.s(12),
+                  top: s.s(60),
                   width: s.s(38),
                   height: s.s(34),
                   child: Image.asset(
-                    AppAssets.splashLogo,
+                    AppAssets.userDashboardHeaderLogo,
                     fit: BoxFit.contain,
                     filterQuality: FilterQuality.high,
+                    errorBuilder: (context, error, stackTrace) => Image.asset(
+                      AppAssets.splashLogo,
+                      fit: BoxFit.contain,
+                    ),
                   ),
                 ),
                 Positioned(
-                  left: 0,
-                  right: 0,
-                  top: s.s(61),
+                  left: s.s(55),
+                  top: s.s(62),
+                  right: s.s(98),
                   child: Text(
                     _heyLine,
-                    textAlign: TextAlign.center,
+                    textAlign: TextAlign.start,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTypography.inter(
@@ -106,12 +111,12 @@ class _UserDashboardFigmaBodyState extends State<UserDashboardFigmaBody> {
                   ),
                 ),
                 Positioned(
-                  left: 0,
-                  right: 0,
-                  top: s.s(80),
+                  left: s.s(72),
+                  top: s.s(81),
+                  right: s.s(98),
                   child: Text(
                     _locationLine,
-                    textAlign: TextAlign.center,
+                    textAlign: TextAlign.start,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTypography.inter(
@@ -123,7 +128,7 @@ class _UserDashboardFigmaBodyState extends State<UserDashboardFigmaBody> {
                   ),
                 ),
                 Positioned(
-                  left: s.s(263),
+                  left: s.s(264),
                   top: s.s(61),
                   width: s.s(40),
                   height: s.s(40),
@@ -133,7 +138,7 @@ class _UserDashboardFigmaBodyState extends State<UserDashboardFigmaBody> {
                   ),
                 ),
                 Positioned(
-                  left: s.s(305),
+                  left: s.s(302),
                   top: s.s(61),
                   width: s.s(40),
                   height: s.s(40),
@@ -144,8 +149,8 @@ class _UserDashboardFigmaBodyState extends State<UserDashboardFigmaBody> {
                   ),
                 ),
                 Positioned(
-                  left: s.s(15.5),
-                  top: s.s(126),
+                  left: s.s(10),
+                  top: s.s(127),
                   width: s.s(329),
                   height: s.s(160),
                   child: DecoratedBox(
@@ -169,34 +174,18 @@ class _UserDashboardFigmaBodyState extends State<UserDashboardFigmaBody> {
                   ),
                 ),
                 Positioned(
-                  left: s.s(160),
-                  top: s.s(300),
-                  width: s.s(27),
-                  height: s.s(5),
-                  child: Image.asset(
-                    AppAssets.userDashboardCarouselDots,
-                    fit: BoxFit.contain,
-                  ),
-                ),
-                Positioned(
                   left: s.s(25),
                   top: s.s(351),
                   width: s.s(72),
                   height: s.s(2),
-                  child: Image.asset(
-                    AppAssets.userDashboardSectionDivider,
-                    fit: BoxFit.fill,
-                  ),
+                  child: _FigmaSectionDivider(scale: s),
                 ),
                 Positioned(
                   left: s.s(257),
                   top: s.s(351),
                   width: s.s(72),
                   height: s.s(2),
-                  child: Image.asset(
-                    AppAssets.userDashboardSectionDivider,
-                    fit: BoxFit.fill,
-                  ),
+                  child: _FigmaSectionDivider(scale: s),
                 ),
                 Positioned(
                   left: 0,
@@ -218,7 +207,22 @@ class _UserDashboardFigmaBodyState extends State<UserDashboardFigmaBody> {
                   child: UserDashboardPreferenceToggle(
                     scale: s,
                     selected: _preference,
-                    onChanged: (value) => setState(() => _preference = value),
+                    onChanged: (value) {
+                      if (value == UserDashboardPreference.educational) {
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const FeatureComingSoonScreen(
+                              featureName: 'Educational',
+                              description:
+                                  'Educational preference and content will be '
+                                  'available in a future update.',
+                            ),
+                          ),
+                        );
+                        return;
+                      }
+                      setState(() => _preference = value);
+                    },
                   ),
                 ),
                 Positioned(
@@ -251,8 +255,7 @@ class _UserDashboardFigmaBodyState extends State<UserDashboardFigmaBody> {
                     ),
                   ),
                 ),
-                ..._categoryTiles(s, rowTop: 489, isRowTwo: false),
-                ..._categoryTiles(s, rowTop: 594, isRowTwo: true),
+                ..._categoryTiles(s, rowTop: 489),
                 if (!widget.embeddedInShell)
                   UserBottomNavHitZones(
                     scale: s,
@@ -278,40 +281,144 @@ class _UserDashboardFigmaBodyState extends State<UserDashboardFigmaBody> {
     );
   }
 
-  List<Widget> _categoryTiles(FigmaScale s,
-      {required double rowTop, required bool isRowTwo}) {
+  List<Widget> _categoryTiles(FigmaScale s, {required double rowTop}) {
     const xs = [22.0, 116.0, 202.0, 287.0];
-    final assets = isRowTwo
-        ? const [
-            AppAssets.userDashboardCategoryContractR2,
-            AppAssets.userDashboardCategoryFamilyR2,
-            AppAssets.userDashboardCategoryProsecutorR2,
-            AppAssets.userDashboardCategoryBusinessR2,
-          ]
-        : const [
-            AppAssets.userDashboardCategoryContractR1,
-            AppAssets.userDashboardCategoryFamilyR1,
-            AppAssets.userDashboardCategoryProsecutorR1,
-            AppAssets.userDashboardCategoryBusinessR1,
-          ];
+    const items = [
+      (
+        label: 'Contract\nlawyer',
+        icon: AppAssets.userDashboardCategoryIconContract,
+        gold: true,
+      ),
+      (
+        label: 'Family\nlawyer',
+        icon: AppAssets.userDashboardCategoryIconFamily,
+        gold: false,
+      ),
+      (
+        label: 'Prosecutor',
+        icon: AppAssets.userDashboardCategoryIconProsecutor,
+        gold: true,
+      ),
+      (
+        label: 'Business',
+        icon: AppAssets.userDashboardCategoryIconBusiness,
+        gold: false,
+      ),
+    ];
 
     return List.generate(4, (i) {
+      final item = items[i];
       return Positioned(
         left: s.s(xs[i]),
         top: s.s(rowTop),
-        width: s.s(70),
-        height: s.s(105),
-        child: GestureDetector(
+        width: s.s(60),
+        child: _CategoryCircleTile(
+          scale: s,
+          label: item.label,
+          iconAsset: item.icon,
+          goldCircle: item.gold,
           onTap: _openLawyers,
-          behavior: HitTestBehavior.opaque,
-          child: Image.asset(
-            assets[i],
-            fit: BoxFit.contain,
-            filterQuality: FilterQuality.high,
-          ),
         ),
       );
     });
+  }
+}
+
+/// Figma category chip — fixed 60×60 circle (`7125:1795` / `7125:1800`).
+class _CategoryCircleTile extends StatelessWidget {
+  const _CategoryCircleTile({
+    required this.scale,
+    required this.label,
+    required this.iconAsset,
+    required this.goldCircle,
+    required this.onTap,
+  });
+
+  final FigmaScale scale;
+  final String label;
+  final String iconAsset;
+  final bool goldCircle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = scale;
+    const circle = 60.0;
+    const icon = 38.0;
+
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(
+            width: s.s(circle),
+            height: s.s(circle),
+            child: Stack(
+              clipBehavior: Clip.none,
+              alignment: Alignment.center,
+              children: [
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: goldCircle
+                        ? const Color(0xFFBA8220)
+                        : Colors.white,
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Color(0x40000000),
+                        blurRadius: 4,
+                      ),
+                    ],
+                  ),
+                  child: const SizedBox.expand(),
+                ),
+                SizedBox(
+                  width: s.s(icon),
+                  height: s.s(icon),
+                  child: Image.asset(
+                    iconAsset,
+                    fit: BoxFit.contain,
+                    filterQuality: FilterQuality.high,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          SizedBox(height: s.s(4)),
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            style: AppTypography.inter(
+              fontSize: s.fs(12),
+              fontWeight: FontWeight.w400,
+              color: Colors.white,
+              height: 1.15,
+              letterSpacing: -0.24,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Figma line — `section_divider` asset is SVG mislabeled as PNG.
+class _FigmaSectionDivider extends StatelessWidget {
+  const _FigmaSectionDivider({required this.scale});
+
+  final FigmaScale scale;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.2),
+        borderRadius: BorderRadius.circular(scale.s(1)),
+      ),
+      child: const SizedBox.expand(),
+    );
   }
 }
 

@@ -49,6 +49,7 @@ void main() {
 
   final merged = <String, dynamic>{
     'API_BASE_URL': 'http://160.191.14.97:8080',
+    'USE_FIREBASE_PHONE_AUTH': 'true',
     'FIREBASE_PROJECT_ID': projectInfo['project_id'],
     'FIREBASE_MESSAGING_SENDER_ID': projectInfo['project_number'],
     'FIREBASE_ANDROID_API_KEY': apiKey ?? '',
@@ -60,6 +61,9 @@ void main() {
     final old = jsonDecode(existing.readAsStringSync()) as Map<String, dynamic>;
     if (old['API_BASE_URL'] != null) {
       merged['API_BASE_URL'] = old['API_BASE_URL'];
+    }
+    if (old['USE_FIREBASE_PHONE_AUTH'] != null) {
+      merged['USE_FIREBASE_PHONE_AUTH'] = old['USE_FIREBASE_PHONE_AUTH'];
     }
   }
 

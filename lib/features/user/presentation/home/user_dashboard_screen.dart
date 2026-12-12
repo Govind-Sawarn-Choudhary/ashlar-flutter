@@ -68,8 +68,6 @@ class _UserDashboardScreenState extends State<UserDashboardScreen> {
       background: const UserDashboardGlowBackground(),
       body: FigmaScreenCanvas(
         builder: (context, s) {
-          final topInset = MediaQuery.paddingOf(context).top;
-
           if (_loading) {
             return Center(
               child: CircularProgressIndicator(color: AppColors.gold),
@@ -79,9 +77,7 @@ class _UserDashboardScreenState extends State<UserDashboardScreen> {
           return RefreshIndicator(
             color: AppColors.gold,
             onRefresh: _load,
-            child: Padding(
-              padding: EdgeInsets.only(top: topInset),
-              child: UserDashboardFigmaBody(
+            child: UserDashboardFigmaBody(
               scale: s,
               embeddedInShell: widget.embeddedInShell,
               userName: _data?.userName,
@@ -92,7 +88,6 @@ class _UserDashboardScreenState extends State<UserDashboardScreen> {
                   Navigator.of(context).pushNamed(UserRoutes.wallet),
               onNotificationsTap: () =>
                   Navigator.of(context).pushNamed(UserRoutes.notifications),
-              ),
             ),
           );
         },

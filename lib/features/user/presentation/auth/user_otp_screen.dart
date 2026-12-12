@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:ashlar_lawyer_hub/core/auth/phone_login_flow.dart';
 import 'package:ashlar_lawyer_hub/core/config/dev_auth.dart';
 import 'package:ashlar_lawyer_hub/core/constants/app_assets.dart';
 import 'package:ashlar_lawyer_hub/core/layout/figma_scale.dart';
@@ -169,9 +170,14 @@ class _UserOtpScreenState extends State<UserOtpScreen> {
     });
 
     try {
+      final idToken = await verifyLoginOtpAndMaybeGetFirebaseIdToken(
+        phone10: widget.phoneNumber,
+        otp6: _otp,
+      );
       final response = await UserAuthRepository.instance.verifyOtp(
         phone: widget.phoneNumber,
         otp: _otp,
+        firebaseIdToken: idToken,
       );
 
       if (!mounted) {
@@ -213,7 +219,11 @@ class _UserOtpScreenState extends State<UserOtpScreen> {
     }
 
     try {
-      await UserAuthRepository.instance.sendOtp(widget.phoneNumber);
+      await sendLoginOtp(
+        phone10: widget.phoneNumber,
+        legacySendOtp: () =>
+            UserAuthRepository.instance.sendOtp(widget.phoneNumber),
+      );
       if (!mounted) {
         return;
       }

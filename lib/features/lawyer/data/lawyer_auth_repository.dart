@@ -26,11 +26,21 @@ class LawyerAuthRepository {
   Future<LawyerAuthResponse> verifyOtp({
     required String phone,
     required String otp,
+    String? firebaseIdToken,
   }) async {
     try {
+      final body = <String, dynamic>{
+        'phone': phone,
+        'role': 'lawyer',
+      };
+      if (firebaseIdToken != null && firebaseIdToken.isNotEmpty) {
+        body['idToken'] = firebaseIdToken;
+      } else {
+        body['otp'] = otp;
+      }
       final json = await ApiClient.instance.postJson(
         '/api/auth/verify-otp',
-        body: {'phone': phone, 'otp': otp, 'role': 'lawyer'},
+        body: body,
       );
 
       final response = LawyerAuthResponse.fromJson(json);

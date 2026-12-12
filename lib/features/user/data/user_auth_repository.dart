@@ -28,11 +28,21 @@ class UserAuthRepository {
   Future<UserAuthResponse> verifyOtp({
     required String phone,
     required String otp,
+    String? firebaseIdToken,
   }) async {
     try {
+      final body = <String, dynamic>{
+        'phone': phone,
+        'role': 'user',
+      };
+      if (firebaseIdToken != null && firebaseIdToken.isNotEmpty) {
+        body['idToken'] = firebaseIdToken;
+      } else {
+        body['otp'] = otp;
+      }
       final json = await ApiClient.instance.postJson(
         '/api/auth/verify-otp',
-        body: {'phone': phone, 'otp': otp, 'role': 'user'},
+        body: body,
       );
 
       final response = UserAuthResponse.fromJson(json);

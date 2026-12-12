@@ -42,6 +42,29 @@ class WebRtcCredentials {
 
 enum ConsultationMediaProvider { agora, webrtc }
 
+class WebRtcSignal {
+  const WebRtcSignal({
+    required this.id,
+    required this.senderId,
+    required this.signalType,
+    required this.payload,
+  });
+
+  factory WebRtcSignal.fromJson(Map<String, dynamic> json) {
+    return WebRtcSignal(
+      id: json['id'] as int,
+      senderId: json['senderId'] as int,
+      signalType: json['signalType'] as String? ?? '',
+      payload: json['payload'] as String? ?? '',
+    );
+  }
+
+  final int id;
+  final int senderId;
+  final String signalType;
+  final String payload;
+}
+
 class ConsultationActor {
   const ConsultationActor({required this.id, required this.role});
 

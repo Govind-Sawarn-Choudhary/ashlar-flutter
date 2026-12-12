@@ -92,6 +92,7 @@ class ConsultationAppointment {
     required this.status,
     required this.amount,
     required this.durationMinutes,
+    this.lawyerId,
     this.userName,
     this.lawyerName,
     this.mode,
@@ -110,6 +111,7 @@ class ConsultationAppointment {
       durationMinutes: json['durationMinutes'] as int? ?? 30,
       billingModel: json['billingModel'] as String?,
       ratePerMinute: (json['ratePerMinute'] as num?)?.toDouble(),
+      lawyerId: json['lawyerId'] as int?,
       userName: json['userName'] as String?,
       lawyerName: json['lawyerName'] as String?,
       mode: json['mode'] as String?,
@@ -119,6 +121,7 @@ class ConsultationAppointment {
   }
 
   final int id;
+  final int? lawyerId;
   final String consultationType;
   final String status;
   final double amount;

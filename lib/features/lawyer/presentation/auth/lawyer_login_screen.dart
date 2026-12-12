@@ -7,6 +7,7 @@ import 'package:ashlar_lawyer_hub/core/theme/app_typography.dart';
 import 'package:ashlar_lawyer_hub/core/widgets/app_dark_scaffold.dart';
 import 'package:ashlar_lawyer_hub/core/widgets/auth_buttons.dart';
 import 'package:ashlar_lawyer_hub/core/widgets/auth_page_indicator.dart';
+import 'package:ashlar_lawyer_hub/core/auth/phone_login_flow.dart';
 import 'package:ashlar_lawyer_hub/features/lawyer/data/lawyer_auth_repository.dart';
 import 'package:ashlar_lawyer_hub/features/lawyer/lawyer_routes.dart';
 import 'package:ashlar_lawyer_hub/features/lawyer/presentation/auth/widgets/lawyer_login_glow_background.dart';
@@ -117,7 +118,10 @@ class _LawyerLoginScreenState extends State<LawyerLoginScreen> {
     final phone = _phoneController.text.trim();
 
     try {
-      await LawyerAuthRepository.instance.sendOtp(phone);
+      await sendLoginOtp(
+        phone10: phone,
+        legacySendOtp: () => LawyerAuthRepository.instance.sendOtp(phone),
+      );
       if (!mounted) {
         return;
       }

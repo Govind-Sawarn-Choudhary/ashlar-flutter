@@ -1,6 +1,5 @@
 import 'package:ashlar_lawyer_hub/core/consultation/agora_credentials.dart';
 import 'package:ashlar_lawyer_hub/core/consultation/consultation_models.dart';
-import 'package:ashlar_lawyer_hub/core/consultation/webrtc_consultation_service.dart';
 import 'package:ashlar_lawyer_hub/core/consultation/webrtc_credentials.dart';
 import 'package:ashlar_lawyer_hub/core/network/api_client.dart';
 import 'package:ashlar_lawyer_hub/core/network/api_exception.dart';

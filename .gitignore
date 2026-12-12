@@ -47,3 +47,5 @@ app.*.map.json
 
 # Local release APKs (share manually, do not commit)
 /releases/*.apk
+*.apk
+android/*.hprof

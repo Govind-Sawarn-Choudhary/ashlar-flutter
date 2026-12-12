@@ -125,6 +125,8 @@ abstract final class AppAssets {
       'assets/images/lawyer/profile_chevron_right.svg';
 
   /// User dashboard `7125:1745`.
+  static const String userDashboardHeaderLogo =
+      'assets/images/user/dashboard/dashboard_header_logo.png';
   static const String userDashboardFull =
       'assets/images/user/dashboard/user_dashboard_full.png';
   static const String userDashboardPromoCard =
@@ -140,6 +142,23 @@ abstract final class AppAssets {
   /// Figma `7125:1835` — white pill bar 327×57.
   static const String userDashboardBottomNavBar =
       'assets/images/user/dashboard/bottom_nav_bar.png';
+  /// Category icons (inside 60px Figma circles).
+  static const String userDashboardCategoryIconContract =
+      'assets/images/user/dashboard/category_contract.png';
+  static const String userDashboardCategoryIconFamily =
+      'assets/images/user/dashboard/category_family.png';
+  static const String userDashboardCategoryIconProsecutor =
+      'assets/images/user/dashboard/category_prosecutor.png';
+  static const String userDashboardCategoryIconBusiness =
+      'assets/images/user/dashboard/category_business.png';
+  static const String userDashboardEllipseGold =
+      'assets/images/user/dashboard/figma/ellipse_gold.svg';
+  static const String userDashboardEllipseWhite =
+      'assets/images/user/dashboard/figma/ellipse_white.svg';
+  /// Ambient orbs — Figma `7125:1791` / `glow_background.svg`.
+  static const String userDashboardGlowBackground =
+      'assets/images/user/dashboard/figma/glow_background.svg';
+
   static const String userDashboardCategoryContractR1 =
       'assets/images/user/dashboard/category_contract_r1.png';
   static const String userDashboardCategoryFamilyR1 =

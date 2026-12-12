@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.7+2005
+version: 1.0.9+2007
 
 environment:
   sdk: ^3.11.5
@@ -44,9 +44,9 @@ dependencies:
   agora_chat_sdk: ^1.4.0
   permission_handler: ^13.0.1
   image: ^4.3.0
-  flutter_webrtc: ^1.6.2+hotfix.1
   url_launcher: ^6.3.3
   firebase_core: ^3.15.2
+  firebase_auth: ^5.6.2
   firebase_messaging: ^15.2.10
   flutter_local_notifications: ^19.4.0
 
@@ -80,17 +80,16 @@ flutter:
     - assets/images/role_select/role_select_chevrons.svg
     - assets/images/lawyer/onboarding_logo.png
     - assets/images/user/onboarding_logo.png
-    - assets/images/user/onboarding_screen_full.png
     - assets/images/user/login_illustration.png
-    - assets/images/user/login_screen_full.png
     - assets/images/user/otp_illustration.png
-    - assets/images/user/otp_screen_full.png
-    - assets/images/user/dashboard/
-    - assets/images/user/lawyers/
-    - assets/images/user/wallet/
-    - assets/images/user/profile/
-    - assets/images/user/challan/
-    - assets/images/user/documents/
+    - assets/images/user/dashboard/dashboard_header_logo.png
+    - assets/images/user/dashboard/promo_card.png
+    - assets/images/user/dashboard/bottom_nav_bar.png
+    - assets/images/user/dashboard/category_contract.png
+    - assets/images/user/dashboard/category_family.png
+    - assets/images/user/dashboard/category_prosecutor.png
+    - assets/images/user/dashboard/category_business.png
+    - assets/images/user/wallet/user_wallet_debit_icon.png
     - assets/images/lawyer/login_illustration.png
     - assets/images/lawyer/otp_illustration.png
     - assets/images/lawyer/chevron_gold.png
@@ -108,7 +107,6 @@ flutter:
     - assets/images/lawyer/in_person_fee_hero.png
     - assets/images/lawyer/fee_back_arrow.svg
     - assets/images/lawyer/fee_duration_chevron.svg
-    - assets/images/lawyer/dashboard/
     - assets/images/lawyer/dashboard_logo.png
     - assets/images/lawyer/dashboard_header_logo.png
     - assets/images/lawyer/dashboard_profile_avatar.png
@@ -120,7 +118,6 @@ flutter:
     - assets/images/lawyer/wallet_back_button.png
     - assets/images/lawyer/wallet_credit_icon.png
     - assets/images/lawyer/notification_unread_icon.svg
-    - assets/images/lawyer/profile_screen_full.png
     - assets/images/lawyer/profile_upload_chevrons.svg
     - assets/images/lawyer/profile_chevron_right.svg
 

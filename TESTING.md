@@ -1,0 +1,77 @@
+# Ashlar Lawyer Hub — device testing checklist
+
+## 1. Firebase Console (one-time)
+
+Project: **ashlarlawyer**
+
+1. **Authentication** → Sign-in method → **Phone** → Enable  
+2. **Project settings** → Your Android app `com.ashlarlawyerhub.ashlar_lawyer_hub`  
+   - Add **SHA-1** for debug and release keystores:
+     ```bash
+     cd flutter/android && ./gradlew signingReport
+     ```
+   - Current **debug SHA-1** (this Mac): `C8:08:D8:CD:26:71:D8:D2:DE:D5:2F:7C:AD:B4:56:83:77:0D:ED:A5`
+3. `google-services.json` must be in `flutter/android/app/` (already in repo when configured).
+
+## 2. Backend (VPS `160.191.14.97:8080`)
+
+Firebase Phone login needs **Firebase Admin** on the server (same as FCM):
+
+```bash
+cd backend
+# Either .firebase-service-account.json in this folder (auto-loaded), or:
+bash scripts/vps-set-firebase-env.sh
+pm2 restart ashlar-api
+```
+
+Verify:
+
+```bash
+curl -s http://160.191.14.97:8080/health
+# expect: "firebasePhoneLogin": true, "pushEnabled": true
+```
+
+Deploy latest backend code (`auth.controller.js` + `firebasePhoneAuth.service.js` + `config.js`) before testing Firebase OTP.
+
+## 3. Flutter env
+
+```bash
+cd flutter
+dart run tool/sync_firebase_env.dart   # sets USE_FIREBASE_PHONE_AUTH=true
+```
+
+Files ready for testing:
+
+- `env.production.json` — release APK  
+- `env.json` — same flags for local runs  
+
+## 4. Build & install (physical phone)
+
+```bash
+cd flutter
+./tool/prepare_test_build.sh
+adb install -r AshlarLawyer-test-firebase-arm64.apk
+```
+
+Or from VS Code/Cursor: launch config **Flutter (live API)** (uses `env.production.json`).
+
+## 5. Test flows
+
+| Flow | Steps |
+|------|--------|
+| User login (Firebase) | Role → User → phone → SMS OTP → home |
+| Lawyer login | Role → Lawyer → phone → SMS OTP → onboarding or dashboard |
+| Legacy OTP (fallback) | Build **without** `USE_FIREBASE_PHONE_AUTH` + server `OTP_MODE=staging` → OTP `123456` |
+| Booking | Lawyers → card → book → pay → My appointments |
+| Call | Join consultation from appointments (both roles) |
+
+## 6. Troubleshooting
+
+| Issue | Fix |
+|-------|-----|
+| `Firebase phone login is not configured on the server` | VPS: service account + restart API; check `/health` |
+| `invalid app credential` / no SMS | SHA-1 missing in Firebase; wrong `google-services.json` |
+| `OTP session expired` | Resend OTP; don’t hot-restart between send and verify |
+| Still gets `123456` only | APK built without `env.production.json` or `USE_FIREBASE_PHONE_AUTH` false |
+
+Challan OTP remains **backend** (`/api/user/challan/*`), not Firebase Phone Auth.
