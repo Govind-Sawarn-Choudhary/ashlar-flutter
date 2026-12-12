@@ -31,7 +31,14 @@ curl -s http://160.191.14.97:8080/health
 # expect: "firebasePhoneLogin": true, "pushEnabled": true
 ```
 
-Deploy latest backend code (`auth.controller.js` + `firebasePhoneAuth.service.js` + `config.js`) before testing Firebase OTP.
+Deploy latest backend from GitHub:
+
+```bash
+cd /path/to/ashlar-backend   # git clone https://github.com/Govind-Sawarn-Choudhary/ashlar-backend.git
+bash scripts/vps-git-pull-deploy.sh
+```
+
+(Service account JSON is **not** in git — copy `backend/.firebase-service-account.json` to the VPS once if missing.)
 
 ## 3. Flutter env
 
