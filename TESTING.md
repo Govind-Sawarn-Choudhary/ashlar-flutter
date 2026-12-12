@@ -52,7 +52,13 @@ Files ready for testing:
 - `env.production.json` — release APK  
 - `env.json` — same flags for local runs  
 
-## 4. Build & install (physical phone)
+## 4. Quick server + app
+
+**Server:** `git pull` in ashlar-backend → `bash scripts/vps-git-pull-deploy.sh` (see `backend/SERVER_UPDATE.md`).
+
+**App:** pull ashlar-flutter → build with `env.production.json` or use a release APK built with Firebase flags.
+
+## 5. Build & install (physical phone)
 
 ```bash
 cd flutter
