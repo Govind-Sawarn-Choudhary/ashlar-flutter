@@ -126,7 +126,7 @@ class _LawyerLoginScreenState extends State<LawyerLoginScreen> {
       if (!mounted) {
         return;
       }
-      if (!AuthOtpConfig.useFirebasePhoneAuth) {
+      if (AuthOtpConfig.useLegacyOtpForPhone(phone)) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text(

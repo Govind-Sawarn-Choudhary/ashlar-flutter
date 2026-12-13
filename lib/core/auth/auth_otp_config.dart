@@ -12,4 +12,22 @@ abstract final class AuthOtpConfig {
   static bool get useFirebasePhoneAuth =>
       _useFirebaseFlag.toLowerCase() == 'true' &&
       DefaultFirebaseOptions.isConfigured;
+
+  /// When set (e.g. `8521429014`), this number uses backend staging OTP (`123456`)
+  /// even in Firebase builds. All other numbers use Firebase real SMS.
+  static const _stagingTestPhone = String.fromEnvironment(
+    'STAGING_TEST_PHONE',
+    defaultValue: '',
+  );
+
+  static bool useLegacyOtpForPhone(String phone10) {
+    if (!useFirebasePhoneAuth) {
+      return true;
+    }
+    final test = _stagingTestPhone.trim();
+    if (test.isEmpty || test.length != 10) {
+      return false;
+    }
+    return phone10.trim() == test;
+  }
 }

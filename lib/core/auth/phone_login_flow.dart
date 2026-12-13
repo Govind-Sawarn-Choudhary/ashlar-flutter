@@ -5,12 +5,12 @@ Future<void> sendLoginOtp({
   required String phone10,
   required Future<void> Function() legacySendOtp,
 }) async {
-  if (AuthOtpConfig.useFirebasePhoneAuth) {
-    FirebasePhoneAuthService.instance.reset();
-    await FirebasePhoneAuthService.instance.sendOtp(phone10);
+  if (AuthOtpConfig.useLegacyOtpForPhone(phone10)) {
+    await legacySendOtp();
     return;
   }
-  await legacySendOtp();
+  FirebasePhoneAuthService.instance.reset();
+  await FirebasePhoneAuthService.instance.sendOtp(phone10);
 }
 
 /// Verifies login and returns Firebase [idToken] when using Firebase Phone Auth.
@@ -18,7 +18,7 @@ Future<String?> verifyLoginOtpAndMaybeGetFirebaseIdToken({
   required String phone10,
   required String otp6,
 }) async {
-  if (!AuthOtpConfig.useFirebasePhoneAuth) {
+  if (AuthOtpConfig.useLegacyOtpForPhone(phone10)) {
     return null;
   }
   final auto = await FirebasePhoneAuthService.instance.tryFinishAutoVerification();

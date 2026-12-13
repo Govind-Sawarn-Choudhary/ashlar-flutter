@@ -25,7 +25,18 @@ Ashlar team completes these; code + VPS deploy is in git docs.
 
 See `ashlar-backend` → **`VPS_MANUAL_SETUP.md`**. You paste secrets on server only.
 
-## C. Test real SMS
+## C. OTP behaviour (after Firebase is fixed)
+
+| Phone | OTP source |
+|-------|------------|
+| **`8521429014`** (`STAGING_TEST_PHONE` in `env.production.json`) | Backend staging — always **`123456`**, no SMS |
+| **Any other 10-digit number** | **Firebase real SMS** (Google sends OTP) |
+
+Server must keep `OTP_MODE=staging` and `TEMP_OTP_CODE=123456` for the test number path.
+
+If **new numbers** still get no SMS, `google-services.json` is not ready — run `dart run tool/check_firebase_phone.dart` (must be **OK**). VPS deploy alone does **not** fix app-side Firebase.
+
+## D. Test real SMS
 
 Physical phone + USB:
 
@@ -34,4 +45,4 @@ cd flutter
 flutter run --dart-define-from-file=env.production.json
 ```
 
-Emulator without Firebase: `env.emulator.json` → OTP `123456`.
+Emulator without Firebase: `env.emulator.json` → any number, OTP `123456`.
