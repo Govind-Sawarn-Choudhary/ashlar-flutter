@@ -130,7 +130,7 @@ class _LawyerLoginScreenState extends State<LawyerLoginScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text(
-              'Server test mode — no SMS. On the next screen enter OTP: 123456',
+              'Test number — no SMS. On the next screen enter OTP: 123456',
             ),
             duration: Duration(seconds: 6),
           ),
