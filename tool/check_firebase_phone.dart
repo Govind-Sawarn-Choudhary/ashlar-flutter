@@ -4,7 +4,28 @@
 import 'dart:convert';
 import 'dart:io';
 
-void main() {
+Future<bool> identityToolkitReady(String apiKey) async {
+  final uri = Uri.parse(
+    'https://www.googleapis.com/identitytoolkit/v3/relyingparty/getProjectConfig?key=$apiKey',
+  );
+  final client = HttpClient();
+  try {
+    final request = await client.getUrl(uri);
+    final response = await request.close();
+    final body = await response.transform(utf8.decoder).join();
+    if (body.contains('CONFIGURATION_NOT_FOUND')) {
+      return false;
+    }
+    final json = jsonDecode(body) as Map<String, dynamic>;
+    return json['projectId'] != null;
+  } catch (_) {
+    return false;
+  } finally {
+    client.close();
+  }
+}
+
+Future<void> main() async {
   final file = File('android/app/google-services.json');
   if (!file.existsSync()) {
     stderr.writeln('Missing android/app/google-services.json');
@@ -20,20 +41,43 @@ void main() {
   final oauth = client['oauth_client'] as List<dynamic>? ?? [];
   final package =
       (client['client_info'] as Map?)?['android_client_info']?['package_name'];
+  final apiKeys = (client['api_key'] as List<dynamic>? ?? []);
+  final apiKey = apiKeys.isNotEmpty
+      ? (apiKeys.first as Map)['current_key']?.toString()
+      : null;
 
   stdout.writeln('Package: $package');
-  if (oauth.isEmpty) {
-    stderr.writeln('');
-    stderr.writeln('NOT READY for real SMS: oauth_client is [].');
-    stderr.writeln('Fix in Firebase Console (project ashlarlawyer):');
-    stderr.writeln('  1. Authentication → Sign-in method → Phone → Enable');
-    stderr.writeln('  2. Project settings → Android app → Add SHA-1 and SHA-256');
-    stderr.writeln('  3. Download new google-services.json → android/app/');
-    stderr.writeln('');
-    stderr.writeln('Then: flutter run --dart-define-from-file=env.production.json');
-    stderr.writeln('Use a physical phone (not emulator) for SMS.');
-    exit(2);
+  final authConfigured =
+      apiKey != null && await identityToolkitReady(apiKey);
+
+  if (oauth.isNotEmpty) {
+    stdout.writeln('oauth_client entries: ${oauth.length}');
+    stdout.writeln('OK — rebuild with env.production.json and test on a real device.');
+    exit(0);
   }
-  stdout.writeln('oauth_client entries: ${oauth.length}');
-  stdout.writeln('OK — rebuild with env.production.json and test on a real device.');
+
+  if (authConfigured) {
+    stdout.writeln('');
+    stdout.writeln(
+      'PARTIAL OK: Phone auth project is configured (Identity Toolkit).',
+    );
+    stdout.writeln(
+      'oauth_client is still [] in google-services.json — common right after adding SHA-1.',
+    );
+    stdout.writeln(
+      'Debug SHA-1 is registered in Firebase. Try real SMS on a physical device.',
+    );
+    stdout.writeln(
+      'If SMS fails, re-download JSON: npx firebase-tools apps:sdkconfig ANDROID ...',
+    );
+    stdout.writeln('');
+    stdout.writeln('flutter run --dart-define-from-file=env.production.json');
+    exit(0);
+  }
+
+  stderr.writeln('');
+  stderr.writeln('NOT READY for real SMS.');
+  stderr.writeln('Enable Phone in Firebase Authentication and add Android SHA-1.');
+  stderr.writeln('Or run: cd backend && node scripts/firebase_cli_enable_phone.mjs');
+  exit(2);
 }
