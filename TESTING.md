@@ -11,7 +11,13 @@ Project: **ashlarlawyer**
      cd flutter/android && ./gradlew signingReport
      ```
    - Current **debug SHA-1** (this Mac): `C8:08:D8:CD:26:71:D8:D2:DE:D5:2F:7C:AD:B4:56:83:77:0D:ED:A5`
-3. `google-services.json` must be in `flutter/android/app/` (already in repo when configured).
+3. `google-services.json` in `flutter/android/app/` — after adding SHA fingerprints, **re-download** from Firebase. The file must include non-empty `oauth_client` entries (if `oauth_client` is `[]`, Phone OTP fails with *internal error / CONFIGURATION_NOT_FOUND*).
+   - **SHA-256** (debug): `6A:A7:85:16:E7:1B:39:31:BB:B8:3F:F6:09:E2:6E:59:F8:4C:30:ED:A6:D4:4D:87:93:F9:4C:BE:8D:21:9B:48`
+4. **Android emulator (optional):** Firebase SMS is flaky on emulators. Use backend staging OTP instead:
+   ```bash
+   flutter run -d emulator-5554 --dart-define-from-file=env.emulator.json
+   ```
+   Then OTP is always **`123456`** (server `OTP_MODE=staging`).
 
 ## 2. Backend (VPS `160.191.14.97:8080`)
 
@@ -83,6 +89,7 @@ Or from VS Code/Cursor: launch config **Flutter (live API)** (uses `env.producti
 | Issue | Fix |
 |-------|-----|
 | `Firebase phone login is not configured on the server` | VPS: service account + restart API; check `/health` |
+| `internal error` / `CONFIGURATION_NOT_FOUND` | Phone auth off in Firebase, or SHA not added → `oauth_client: []` in `google-services.json` — re-download JSON after SHA |
 | `invalid app credential` / no SMS | SHA-1 missing in Firebase; wrong `google-services.json` |
 | `OTP session expired` | Resend OTP; don’t hot-restart between send and verify |
 | Still gets `123456` only | APK built without `env.production.json` or `USE_FIREBASE_PHONE_AUTH` false |

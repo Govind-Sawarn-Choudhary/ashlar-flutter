@@ -38,9 +38,7 @@ class FirebasePhoneAuthService {
       },
       verificationFailed: (FirebaseAuthException e) {
         if (!completer.isCompleted) {
-          completer.completeError(
-            ApiException(e.message ?? 'Could not send OTP (${e.code})'),
-          );
+          completer.completeError(ApiException(_userMessageForPhoneFailure(e)));
         }
       },
       codeSent: (verificationId, forceResendingToken) {
@@ -108,5 +106,23 @@ class FirebasePhoneAuthService {
     _verificationId = null;
     _forceResendingToken = null;
     _pendingAutoCredential = null;
+  }
+
+  static String _userMessageForPhoneFailure(FirebaseAuthException e) {
+    final raw = '${e.message ?? ''} ${e.code}';
+    if (raw.contains('CONFIGURATION_NOT_FOUND') ||
+        (e.code == 'internal-error' &&
+            raw.toLowerCase().contains('internal error'))) {
+      return 'Firebase Phone Auth is not set up for this app yet. '
+          'In Firebase Console (ashlarlawyer): Authentication → Phone → Enable, '
+          'then Project settings → your Android app → add SHA-1 & SHA-256, '
+          'download a new google-services.json into android/app/, and rebuild. '
+          'On emulator you can run with env.emulator.json (OTP 123456 via server).';
+    }
+    if (e.code == 'invalid-app-credential' || e.code == 'app-not-authorized') {
+      return 'App not authorized for SMS — add debug/release SHA-1 in Firebase and '
+          'replace google-services.json.';
+    }
+    return e.message ?? 'Could not send OTP (${e.code})';
   }
 }

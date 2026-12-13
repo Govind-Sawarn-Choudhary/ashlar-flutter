@@ -8,6 +8,7 @@ import 'package:ashlar_lawyer_hub/core/widgets/app_dark_scaffold.dart';
 import 'package:ashlar_lawyer_hub/core/widgets/auth_buttons.dart';
 import 'package:ashlar_lawyer_hub/core/widgets/auth_page_indicator.dart';
 import 'package:ashlar_lawyer_hub/features/lawyer/lawyer_routes.dart';
+import 'package:ashlar_lawyer_hub/core/auth/auth_otp_config.dart';
 import 'package:ashlar_lawyer_hub/core/auth/phone_login_flow.dart';
 import 'package:ashlar_lawyer_hub/features/user/data/user_auth_repository.dart';
 import 'package:ashlar_lawyer_hub/features/user/presentation/auth/widgets/user_auth_widgets.dart';
@@ -109,6 +110,16 @@ class _UserLoginScreenState extends State<UserLoginScreen> {
       );
       if (!mounted) {
         return;
+      }
+      if (!AuthOtpConfig.useFirebasePhoneAuth) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Server test mode — no SMS. On the next screen enter OTP: 123456',
+            ),
+            duration: Duration(seconds: 6),
+          ),
+        );
       }
       Navigator.of(context).pushNamed(UserRoutes.otp, arguments: phone);
     } on ApiException catch (e) {
