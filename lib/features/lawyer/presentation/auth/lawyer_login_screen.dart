@@ -126,11 +126,22 @@ class _LawyerLoginScreenState extends State<LawyerLoginScreen> {
       if (!mounted) {
         return;
       }
-      if (AuthOtpConfig.useLegacyOtpForPhone(phone)) {
+      if (!AuthOtpConfig.useFirebasePhoneAuth) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text(
-              'Test number — no SMS. On the next screen enter OTP: 123456',
+              'This run has no Firebase SMS. Stop and run: '
+              'flutter run --dart-define-from-file=env.production.json '
+              '(or use VS Code “Flutter (live API)”).',
+            ),
+            duration: Duration(seconds: 8),
+          ),
+        );
+      } else if (AuthOtpConfig.useLegacyOtpForPhone(phone)) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Test number only — no SMS. Enter OTP: 123456 on the next screen.',
             ),
             duration: Duration(seconds: 6),
           ),
