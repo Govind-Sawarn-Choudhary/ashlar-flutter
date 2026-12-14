@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:ashlar_lawyer_hub/core/config/app_env.dart';
 import 'package:flutter/foundation.dart';
 
 /// API base URL for Ashlar Lawyer Hub backend.
@@ -11,11 +12,10 @@ abstract final class ApiConfig {
   /// Live VPS — default for debug runs on physical devices and release APKs.
   static const String liveApiUrl = 'http://160.191.14.97:8080';
 
-  static const String _envBaseUrl = String.fromEnvironment('API_BASE_URL');
-
   static String get baseUrl {
-    if (_envBaseUrl.isNotEmpty) {
-      return _envBaseUrl;
+    final fromEnv = AppEnv.resolve('API_BASE_URL');
+    if (fromEnv.isNotEmpty) {
+      return fromEnv;
     }
 
     if (kReleaseMode) {

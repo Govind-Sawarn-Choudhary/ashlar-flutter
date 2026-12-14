@@ -73,6 +73,7 @@ flutter:
   uses-material-design: true
 
   assets:
+    - assets/config/app_env.json
     - assets/images/splash_logo.png
     - assets/images/role_select/role_select_logo.png
     - assets/images/role_select/role_select_lawyer_icon.png

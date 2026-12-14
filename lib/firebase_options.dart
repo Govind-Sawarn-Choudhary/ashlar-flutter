@@ -1,16 +1,14 @@
 // Run `flutterfire configure` or set dart-defines to enable FCM.
 // See flutter/FIREBASE_SETUP.md
 
+import 'package:ashlar_lawyer_hub/core/config/app_env.dart';
 import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
 import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, kIsWeb, TargetPlatform;
 
 class DefaultFirebaseOptions {
   static bool get isConfigured {
-    return const String.fromEnvironment(
-      'FIREBASE_PROJECT_ID',
-      defaultValue: '',
-    ).isNotEmpty;
+    return AppEnv.resolve('FIREBASE_PROJECT_ID').isNotEmpty;
   }
 
   static FirebaseOptions get currentPlatform {
@@ -29,15 +27,12 @@ class DefaultFirebaseOptions {
     }
   }
 
-  static const FirebaseOptions android = FirebaseOptions(
-    apiKey: String.fromEnvironment('FIREBASE_ANDROID_API_KEY', defaultValue: ''),
-    appId: String.fromEnvironment('FIREBASE_ANDROID_APP_ID', defaultValue: ''),
-    messagingSenderId: String.fromEnvironment(
-      'FIREBASE_MESSAGING_SENDER_ID',
-      defaultValue: '',
-    ),
-    projectId: String.fromEnvironment('FIREBASE_PROJECT_ID', defaultValue: ''),
-  );
+  static FirebaseOptions get android => FirebaseOptions(
+        apiKey: AppEnv.resolve('FIREBASE_ANDROID_API_KEY'),
+        appId: AppEnv.resolve('FIREBASE_ANDROID_APP_ID'),
+        messagingSenderId: AppEnv.resolve('FIREBASE_MESSAGING_SENDER_ID'),
+        projectId: AppEnv.resolve('FIREBASE_PROJECT_ID'),
+      );
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: String.fromEnvironment('FIREBASE_IOS_API_KEY', defaultValue: ''),
